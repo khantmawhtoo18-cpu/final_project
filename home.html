@@ -1,12 +1,1065 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <p>First upload</p>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&amp;display=swap" rel="stylesheet"/>
+<title>Document</title>
+<style>
+        .mainmenu {
+            top: 0;
+            margin: 0;
+            position: sticky;
+            width: 80%;
+            height: 60px;
+            background-color: aqua;
+            border: none;
+            float: left;
+            top: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            box-sizing: border-box;
+            z-index: 2;
+            border-radius: 10px;
+        }
+        .search {
+            width: 400px;
+            height: 30px;
+            border-radius: 8px;
+            z-index: 2;
+            margin-bottom: 0;
+        }
+        .topmenus {
+            list-style: none;
+            display: flex;
+            font-size: 20px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        .LI {
+            margin-left: 20px;
+        }
+        .topmenus li {
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            z-index: 2;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0;
+        }
+        .req {
+            margin-left: 20%;
+            margin-top: 75px;
+            position: absolute;
+            z-index: 4;
+            border: 5px solid gray;
+            border-radius: 8px;
+            height: 400px;
+            width: 500px;
+            align-items: center;
+            justify-content:center;
+            background-color: #3a3a3a;
+            font-size: 18px;
+            display: none;
+            flex-direction: column;
+            color: white;
+        }
+        /* Responsive login popup */
+@media (max-width: 600px) {
+  .req {
+    position: fixed;        /* center it on small screens */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90% !important;  /* shrink to screen */
+    max-width: 320px;
+    height: auto !important; /* let content decide height */
+    margin: 0;
+    padding: 15px;
+    font-size: 14px;
+  }
+  .req-top {
+    width: 100% !important;
+    font-size: 14px;
+    text-align: center;
+  }
+  .req-items {
+    width: 100%;
+    margin: 8px 0;
+  }
+  .reqbutton {
+    width: 100%;
+    max-width: none;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+}
 
+        .req-top {
+            /* margin-top: 0; */
+            background-color: #020101;
+            width: 500px;
+            height: 50px;
+            align-items: center;
+            justify-self: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .req-items {
+            margin-bottom: 15px;
+        }
+        .reqbutton {
+            /* margin-bottom: 30px; */
+            position: relative;
+            height: 35px;
+            width: 80px;
+            background-color: rgb(8, 116, 156);
+            border: none;
+            border-radius: 8px;
+            color: white;
+        }
+        .logoutbtn {
+            color: black;
+            font-size: 18px;
+            border: none;
+            background-color: aqua;
+            font: bold;
+        }
+        .MangaSection {
+            display: flex;
+            align-items: center;
+            width: 80%;
+            margin-left: 20px;
+            color: white;
+            clear: both;
+        }
+        .sec1 {
+            color: white;
+            font-size: 40px;
+            margin: 0;
+        }
+        .btn {
+            margin-left: 50px;
+            width: 80px;
+            height: 40px;
+            font-size: 15px;
+            border-radius: 10pxs;
+        }
+        .central {
+            margin-left: 20px;
+            margin-top: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            width: 80%;
+        }
+        .manga {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 160px;
+            z-index: 0;
+        }
+        .Title {
+            width: 160px;
+            height: 240px;
+            border: solid 1px black;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 5px rgb(84, 133, 189);
+            border-radius: 4px;
+            /* margin-bottom: 45px; */
+        }
+        .cover {
+            position: relative;
+            height: 240px;
+            width: 160px;
+            /* margin: 20px; */
+            float: left;
+            border-radius: 5px;
+        }
+        
+        
+        .startread {
+            float: right;
+            position: relative;
+            height: 40px;
+            width: 50px;
+            background-color: red;
+            color: white;
+        }
+        .ManhwaSection {
+            display: flex;
+            align-items: center;
+            width: 80%;
+            margin-left: 20px;
+            color: white;
+            clear: both;
+        }
+        .name {
+            padding: 4px;
+            border: 0.1px solid black;
+            background-color: rgb(92, 153, 244);
+            box-sizing: border-box;
+            /* height: 40px; */
+            margin-top: 240px;
+            font-size: 16px;
+            /* font-family: 'Times New Roman', Times, serif; */
+        }
+        .bruno {
+             font-family: "Bruno Ace", sans-serif;
+             font-style: normal;
+        }
+        .name {
+            color: white;
+            margin: 5px;
+            z-index: 2;
+            background-color: black;
+            text-decoration: none;
+        }
+        
+        .right-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 20%;
+            height: 100vh;
+            background-color: #2a2a2a;
+            border-left: 3px solid #00ffff;
+            border-top: 3px solid #00ffff;
+            border-bottom: 3px solid #00ffff;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1;
+        }
+        
+        .sidebar-content {
+            color: white;
+            font-family: "Bruno Ace", sans-serif;
+        }
+        
+        .sidebar-title {
+            font-size: 24px;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-item {
+            background-color: #3a3a3a;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            transition: background-color 0.3s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: #4a4a4a;
+            cursor: pointer;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background-color: #8b0000;
+            border: none;
+            width: 80%;
+            margin: 20px 0 10px 20px;
+        }
+        .TAG {
+            color: white;
+
+            border: none;
+            width: 100px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: #3a3a3a;
+            padding: 10px;
+        }
+        .tag {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            display: none;
+            max-height: 220px;
+            overflow-y: scroll;
+        }
+        
+        .tag div {
+            background-color: #00ffff;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #00ffff;
+        }
+        
+        .tag div:hover {
+            background-color: #000;
+            color: #00ffff;
+            transform: scale(1.05);
+
+        }
+        
+        .tag div.active {
+            background-color: #ff6b6b;
+            color: #fff;
+            border-color: #ff6b6b;
+        }
+    
+/* Default (desktop/laptop) */
+.mainmenu {
+  width: 80%;
+  float: left;
+}
+
+/* On smaller screens */
+@media (max-width: 900px) {
+  .mainmenu {
+    width: 100% !important;
+    float: none;
+  }
+
+  .right-sidebar {
+    display: none;
+    width: 70%;
+    max-width: 300px;
+  }
+
+  .right-sidebar.active {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    z-index: 1000;
+  }
+
+  .sidebar-toggle {
+    display: block;
+  }
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1001;
+  background-color: #00ffff;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 600px) {
+  .topmenus {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .topmenus li {
+    margin: 5px;
+  }
+
+  .search {
+    width: 100% !important;
+    max-width: none;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar-toggle {
+    display: block !important;
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    bottom: auto; /* override bottom */
+  }
+}
+
+/* Fix mainmenu bar */
+.mainmenu {
+  width: 80%;
+  float: left;
+  display: flex;
+  flex-wrap: wrap;       /* allow wrapping */
+  align-items: center;
+  padding: 0 12px;
+  background-color: aqua;
+  border-radius: 10px;
+  box-sizing: border-box;
+  min-height: 60px;      /* instead of fixed height */
+  height: auto;          /* grow if items wrap */
+}
+
+/* Fix list items inside */
+.topmenus {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;       /* wrap links to next line */
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 10px;             /* space between items */
+}
+
+/* Responsive search box */
+.search {
+  flex: 1;
+  min-width: 120px;
+  max-width: 200px;
+  height: 30px;
+}
+
+/* Smaller screens adjustments */
+@media (max-width: 600px) {
+  .mainmenu {
+    width: 100% !important;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .search {
+    width: 100% !important;
+    max-width: none;
+    margin-top: 6px;
+  }
+
+  .topmenus {
+    justify-content: center;
+    font-size: 16px;
+  }
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1001;
+  background-color: #00ffff;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 900px) {
+  .sidebar-toggle {
+    display: block !important;
+  }
+}
+
+/* Main menu bar */
+.mainmenu {
+  width: 80%;
+  float: left;
+  display: flex;
+  flex-wrap: wrap;       /* allow items to wrap */
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  background-color: aqua;
+  border-radius: 10px;
+  box-sizing: border-box;
+  min-height: 60px;      /* ensures base height */
+  height: auto;          /* grows if items wrap */
+  gap: 10px;
+}
+
+/* Top menu items */
+.topmenus {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;       /* wrap onto next line if needed */
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  flex: 1;               /* distribute available space */
+}
+
+/* Search box responsive */
+.search {
+  flex: 1;
+  min-width: 120px;
+  max-width: 180px;     /* shrink default from 400px */
+  height: 30px;
+  border-radius: 8px;
+}
+
+/* Logo */
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+/* Responsive adjustments for phones */
+@media (max-width: 600px) {
+  .mainmenu {
+    width: 100% !important;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .topmenus {
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .search {
+    width: 100% !important;
+    max-width: none;
+    margin-top: 6px;
+  }
+}
+
+/* Responsive manga grid */
+.central {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  margin-left: 20px;
+  width: 80%;
+}
+
+.manga {
+  width: 100%;
+  max-width: 180px;
+  margin: auto;
+}
+
+.Title {
+  width: 100%;
+  height: auto;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.name {
+  font-size: 14px;
+  text-align: center;
+  word-wrap: break-word;
+  margin-top: 8px;
+}
+
+/* Small screen adjustments */
+@media (max-width: 600px) {
+  .central {
+    grid-template-columns: 1fr 1fr; /* 2 per row on phones */
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .manga {
+    max-width: none;
+  }
+  /* Force navbar items in a single row */
+.mainmenu {
+  display: flex;
+  flex-wrap: nowrap;   /* ❌ no wrapping */
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+.topmenus {
+  display: flex;
+  flex-wrap: nowrap;   /* ❌ no wrapping */
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Search shrinks to fit */
+.search {
+  flex: 1;              /* take leftover space */
+  min-width: 80px;      /* still clickable */
+  max-width: 150px;     /* prevent being too wide */
+  height: 28px;
+}
+
+/* Logo smaller on mobile */
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+/* Smaller font and tighter spacing */
+@media (max-width: 600px) {
+  .topmenus {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .search {
+    max-width: 100px;
+  }
+  .logoutbtn {
+    font-size: 14px;
+    padding: 2px 6px;
+  }
+}
+
+}
+</style>
+</head>
+<body style="background-color: black;height: 1800px;"><button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<h2 class="mainmenu">
+<ul class="topmenus">
+<li class="LI"><a href="account.html" style="text-decoration: none;color: black;">Account</a></li>
+<li><a href="home.html" style="text-decoration: none;color: black;">Home</a></li>
+<li class="LI"><input class="search" placeholder="search" type="text"/></li>
+<li class="LI"><button class="logoutbtn LI" onclick="logout()">Logout</button></li>
+<li class="LI"><img alt="Manga House" class="logo" src="covers/Logo.png"/></li>
+</ul>
+</h2>
+<div class="req bruno" id="require">
+<div class="req-items req-top">You need to Login to read</div>
+<label class="req-items">Username</label>
+<input class="req-items" id="login-username" type="text"/>
+<label class="req-items">Password</label>
+<input class="req-items" id="login-password" type="text"/>
+<button class="req-items reqbutton" onclick="login()">Login</button>
+<div class="req-top">If you don't have an account yet</div>
+<button class="req-items reqbutton" onclick="sign()">Sign UP</button>
+</div>
+<div class="MangaSection">
+<h2 class="sec1 bruno">Mangas</h2>
+<button class="btn" onclick="onclicks()">More ▶</button>
+</div>
+<frontpages class="central">
+<div class="manga" data-tags="adventure,cooking,comedy">
+<h2 class="Title">
+<img class="cover" src="covers/01J76XYBAVFJ3WEWWF3994R74Z.jpg"/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Dungeon Meshi</a>
+</div>
+<div class="manga" data-tags="Military,Tragedy,Action">
+<h2 class="Title">
+<img class="cover" src="covers/AOT.jpg"/>
+</h2>
+<a class="name bruno" href="AOT.html">Attack On Titan</a>
+</div>
+<div class="manga" data-tags="historical,action,psychological">
+<h2 class="Title">
+<img class="cover" src="covers/Vinland Saga.jpg"/> <br/>
+</h2>
+<p class="name bruno">Vinland Saga</p>
+</div>
+<div class="manga" data-tags="fantasy;action,military">
+<h2 class="Title">
+<img class="cover" src="covers/FMAB.jpg"/> <br/>
+</h2>
+<p class="name bruno">Full Metal Alchemist</p>
+</div>
+<div class="manga" data-tags="slice of life,comedy,action">
+<h2 class="Title">
+<img class="cover" src="covers/clover.jpg"/> <br/>
+</h2>
+<p class="name bruno">Clover</p>
+</div>
+<div class="manga" data-tags="slice of life,fantasy,action,romance">
+<h2 class="Title">
+<img class="cover" src="covers/Freiren.jpg"/> <br/>
+</h2>
+<p class="name bruno">Frieren</p>
+</div>
+<div class="manga" data-tags="Sci-Fi,adventure,survival">
+<h2 class="Title">
+<img class="cover" src="covers/Dr.Stone.jpg"/> <br/>
+</h2>
+<p class="name bruno">Dr.Stone</p>
+</div>
+<div class="manga" data-tags="action,sci-fi,fantasy">
+<h2 class="Title">
+<img class="cover" src="covers/FireForce.jpg"/> <br/>
+</h2>
+<p class="name bruno">Fire Force</p>
+</div>
+<div class="manga" data-tags="action,comedy,slice of life">
+<h2 class="Title">
+<img class="cover" src="covers/NinePeaks.jpg"/> <br/>
+</h2>
+<p class="name bruno">Nine Peaks</p>
+</div>
+<div class="manga" data-tags="action,martial arts">
+<h2 class="Title">
+<img class="cover" src="covers/Kengan Ashura.jpg"/> <br/>
+</h2>
+<p class="name bruno">Kengan Ashura</p>
+</div>
+</frontpages>
+<div class="section-divider"></div>
+<div class="ManhwaSection">
+<h2 class="sec1 bruno">Manhwas</h2>
+<button class="btn" onclick="onclicks2()">More ▶</button>
+</div>
+<frontpages class="central">
+<div class="manga" data-tags="action,martial arts">
+<h2 class="Title">
+<img class="cover" src="covers/GOH.jpg"/>
+</h2>
+<p class="name bruno">God of Highschool</p>
+</div>
+<div class="manga" data-tags="game,action,fantasy">
+<h2 class="Title">
+<img class="cover" src="covers/TowerDefense.jpg"/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Tyrant of A Tower Defense</a>
+</div>
+<div class="manga" data-tags="action,game,adventure,fantasy">
+<h2 class="Title">
+<img class="cover" src="covers/PickMeUp.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Pick Me Up: Infinite Gacha</a>
+</div>
+<div class="manga" data-tags="survival,horror,mystery,psychological,action">
+<h2 class="Title">
+<img class="cover" src="covers/SweetHome.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Sweet Home</a>
+</div>
+<div class="manga" data-tags="action,school life,mystery,slice of life">
+<h2 class="Title">
+<img class="cover" src="covers/Lookism.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">lookism</a>
+</div>
+<div class="manga" data-tags="action,school life,comedy">
+<h2 class="Title">
+<img class="cover" src="covers/HTF.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">How to Fight</a>How To Fight
+        </div>
+<div class="manga" data-tags="romance,fantsay,action">
+<h2 class="Title">
+<img class="cover" src="covers/EndingMaker.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Ending Maker</a>
+</div>
+<div class="manga" data-tags="action,martial arts,comedy">
+<h2 class="Title">
+<img class="cover" src="covers/GOSU.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Gosu</a>
+</div>
+<div class="manga" data-tags="martial ats,psychological">
+<h2 class="Title">
+<img class="cover" src="covers/boxer.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">The Boxer</a>
+</div>
+<div class="manga" data-tags="action,adventure">
+<h2 class="Title">
+<img class="cover" src="covers/superhuman.jpg"/> <br/>
+</h2>
+<a class="name bruno" href="Dungeon Meshi.html">Superhuman Era</a>
+</div>
+</frontpages>
+<!-- Hidden container for search results loaded from other pages -->
+<frontpages class="central" id="externalResults" style="display: none;"></frontpages>
+<div class="right-sidebar">
+<div class="sidebar-content">
+<h3 class="sidebar-title">Quick Access</h3>
+<button class="TAG bruno" onclick="funtag()">Tags</button>
+<div class="tag" id="tagOn">
+<div>Action</div>
+<div>Romance</div>
+<div>Adventure</div>
+<div>Fantasy</div>
+<div>Comedy</div>
+<div>Tragedy</div>
+<div>Drama</div>
+<div>School Life</div>
+<div>Sci-Fi</div>
+<div>Military</div>
+<div>historical</div>
+<div>Horror</div>
+<div>Mystery</div>
+<div>Slice of Life</div>
+<div>Supernatural</div>
+<div>Sports</div>
+<div>Games</div>
+<div>Mystery</div>
+<div>Psychological</div>
+<div>Survival</div>
+</div>
+<div class="sidebar-item">
+<h4>Popular Manga</h4>
+<p>Check out trending titles</p>
+</div>
+<div class="sidebar-item">
+<h4>Latest Updates</h4>
+<p>New chapters available</p>
+</div>
+<div class="sidebar-item">
+<h4>Recommendations</h4>
+<p>Based on your reading history</p>
+</div>
+<div class="sidebar-item">
+<h4><a href="Bookmarks.html" style="color: white;text-decoration: none;">Bookmarks</a></h4>
+<p>Your saved favorites</p>
+</div>
+<div class="sidebar-item">
+<h4>Reading History</h4>
+<p>Continue where you left off</p>
+</div>
+<div class="sidebar-item">
+<h4>Settings</h4>
+<p>Customize your experience</p>
+</div>
+</div>
+</div>
+<script>
+        function onclicks() {window.location.href = "Mangas.html"}
+        function onclicks2() {window.location.href = "Manhwas.html"}
+        function funtag() {document.getElementById("tagOn").style.display= "block";}
+        function sign() {window.location.href = "account.html"}
+        
+        // Load external cards from Mangas.html and Manhwas.html into their respective sections
+        (function loadExternalCards() {
+            var externalContainer = document.getElementById('externalResults');
+            var sectionContainers = document.querySelectorAll('frontpages.central');
+            var mangaContainer = sectionContainers[0];
+            var manhwaContainer = sectionContainers[1];
+            if (!mangaContainer || !manhwaContainer) return;
+            
+            function normalize(text) {
+                return (text || '').toString().trim().toLowerCase();
+            }
+            
+            // Build a set of names already on home to avoid duplicates
+            var existingNameSet = new Set(Array.from(document.querySelectorAll('.name'))
+                .map(function(n){ return normalize(n.textContent); })
+                .filter(function(t){ return t.length > 0; }));
+            
+            function importFromDocument(doc, sourceLabel) {
+                if (!doc) return;
+                var cards = doc.querySelectorAll('.manga');
+                cards.forEach(function(card){
+                    var nameEl = card.querySelector('.name');
+                    var nameText = normalize(nameEl && nameEl.textContent);
+                    if (!nameText || existingNameSet.has(nameText)) return;
+                    existingNameSet.add(nameText);
+                    var clone = card.cloneNode(true);
+                    clone.setAttribute('data-source', sourceLabel);
+                    var target = sourceLabel === 'mangas' ? mangaContainer : manhwaContainer;
+                    target.appendChild(clone);
+                });
+            }
+            
+            function fetchAndImport(url, sourceLabel) {
+                fetch(url).then(function(resp){ return resp.text(); })
+                    .then(function(html){
+                        var parser = new DOMParser();
+                        var doc = parser.parseFromString(html, 'text/html');
+                        importFromDocument(doc, sourceLabel);
+                    })
+                    .catch(function(){ /* ignore network errors for now */ });
+            }
+            
+            fetchAndImport('Mangas.html', 'mangas');
+            fetchAndImport('Manhwas.html', 'manhwas');
+        })();
+
+        // Simple search: filters .manga items by their <p class="name"> text (includes external results)
+        (function attachSearch() {
+            var searchInput = document.querySelector('.search');
+            if (!searchInput) return;
+            
+            function normalize(text) {
+                return (text || '').toString().trim().toLowerCase();
+            }
+            
+            function handleSearch() {
+                var query = normalize(searchInput.value);
+                var externalContainer = document.getElementById('externalResults');
+                // Get all name elements across the page
+                var nameElements = document.querySelectorAll('.name');
+                // Track which cards we have processed to avoid double work if any
+                var processed = new Set();
+                nameElements.forEach(function(nameEl) {
+                    var card = nameEl.closest('.manga') || nameEl.parentElement;
+                    if (!card || processed.has(card)) return;
+                    processed.add(card);
+                    var nameText = normalize(nameEl.textContent);
+                    var match = query === '' || nameText.indexOf(query) !== -1;
+                    card.style.display = match ? '' : 'none';
+                });
+                
+                // If there are .manga cards with no <p class="name">, hide them when searching
+                var allCards = document.querySelectorAll('.manga');
+                allCards.forEach(function(card) {
+                    if (processed.has(card)) return;
+                    card.style.display = query === '' ? '' : 'none';
+                });
+
+                // Show/hide external results container when searching
+                if (externalContainer) {
+                    externalContainer.style.display = query === '' ? 'none' : '';
+                }
+                
+            }
+            
+            searchInput.addEventListener('input', handleSearch);
+            // Run once on load to ensure external container state is correct
+            handleSearch();
+        })();
+        
+        // Tag system functionality
+        (function initTagSystem() {
+            var tags = document.querySelectorAll('.tag div');
+            var activeTags = new Set();
+            var externalContainer = document.getElementById('externalResults');
+            
+            function parseTagList(text) {
+                if (!text) return [];
+                return text
+                    .toLowerCase()
+                    .replace(/;/g, ',')
+                    .split(',')
+                    .map(function(t){ return t.trim(); })
+                    .filter(function(t){ return t.length > 0; });
+            }
+            
+            function filterManga() {
+                // If tags are active, ensure external results are visible so imported cards can be shown
+                if (externalContainer) {
+                    externalContainer.style.display = activeTags.size === 0 ? 'none' : '';
+                }
+                
+                var mangaItems = document.querySelectorAll('.manga');
+                mangaItems.forEach(function(manga) {
+                    var mangaTags = manga.getAttribute('data-tags');
+                    var tagArray = parseTagList(mangaTags);
+                    
+                    if (tagArray.length === 0) {
+                        manga.style.display = activeTags.size === 0 ? '' : 'none';
+                        return;
+                    }
+                    
+                    var hasActiveTag = false;
+                    activeTags.forEach(function(activeTag) {
+                        if (tagArray.includes(activeTag)) {
+                            hasActiveTag = true;
+                        }
+                    });
+                    
+                    manga.style.display = (activeTags.size === 0 || hasActiveTag) ? '' : 'none';
+                });
+            }
+            
+            tags.forEach(function(tag) {
+                tag.addEventListener('click', function() {
+                    // Toggle active state
+                    this.classList.toggle('active');
+                    
+                    var tagText = this.textContent.toLowerCase();
+                    
+                    if (this.classList.contains('active')) {
+                        activeTags.add(tagText);
+                    } else {
+                        activeTags.delete(tagText);
+                    }
+                    
+                    filterManga();
+                });
+            });
+        })();
+
+        function signUp() {
+    const username = document.getElementById("signup-username").value;
+    const email = document.getElementById("signup-email").value;
+    const password = document.getElementById("signup-password").value;
+    const confirm = document.getElementById("signup-confirm").value;
+
+    if (!username || !email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+    if (password !== confirm) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    // Store in localStorage
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+    if (users[username]) {
+      alert("Username already exists");
+      return;
+    }
+    users[username] = { email, password };
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("Sign up successful! You can log in now.");
+  }
+
+  function login() {
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+    if (users[username] && users[username].password === password) {
+      localStorage.setItem("currentUser", username);
+      alert("Login successful!");
+      window.location.href = "home.html"; // redirect after login
+    } else {
+      alert("Invalid username or password");
+    }
+    }
+      window.onload = function () {
+    const user = localStorage.getItem("currentUser");
+    if (!user) {
+      document.getElementById("require").style.display = "flex";
+    } else {
+      document.getElementById("require").style.display = "none";
+      console.log("Welcome " + user);
+    }
+    };
+    function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "account.html";
+   }
+    
+function toggleSidebar() {
+  const sidebar = document.querySelector('.right-sidebar');
+  sidebar.classList.toggle('active');
+}
+</script>
 </body>
 </html>

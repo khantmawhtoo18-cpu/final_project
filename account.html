@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account</title>
+  <style>
+    .mainmenu {
+      margin-top: 0;
+      position: sticky;
+      width: 80%;
+      height: 60px;
+      background-color: aqua;
+      border: none;
+      float: left;
+      top: 0;
+      align-items: center;
+      z-index: 2;
+      border-radius: 10px;
+    }
+    .topmenus {
+      list-style: none;
+      display: flex;
+      font-size: 20px;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      justify-content: space-between;
+    }
+    .topmenus li { margin: 0 10px; }
+    .logo { width: 50px; height: 50px; }
+
+    body {
+      background-color: rgb(4, 4, 3);
+      margin: 0;
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .central {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .Mainbutton {
+      margin: 10px;
+      height: 35px;
+      width: 120px;
+      background-color: rgb(8, 116, 156);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .Signup, .Login {
+      display: none;
+      border: 1px solid rgb(7, 190, 227);
+      background-color: rgb(7, 190, 227);
+      border-radius: 8px;
+      width: 400px;
+      max-width: 90%;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      font-size: 18px;
+      box-sizing: border-box;
+    }
+    .IP {
+      margin: 10px;
+      width: 100%;
+      max-width: 250px;
+      height: 30px;
+      border-radius: 5px;
+    }
+    .submit {
+      background-color: rgb(234, 19, 152);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ✅ Tablet */
+    @media (max-width: 768px) {
+      .mainmenu { width: 95%; height: auto; }
+      .topmenus { font-size: 18px; flex-wrap: wrap; }
+      .logo { width: 40px; height: 40px; }
+    }
+
+    /* ✅ Mobile */
+    @media (max-width: 480px) {
+      .mainmenu { width: 100%; }
+      .topmenus { font-size: 16px; }
+      .desktop-btns { display: none; }   /* hide two buttons */
+      .mobile-btn { display: block; }    /* show toggle */
+      .Mainbutton { width: 90%; max-width: 200px; }
+      .IP { max-width: 200px; }
+    }
+
+    /* Default desktop buttons */
+    .desktop-btns { display: flex; gap: 10px; }
+    .mobile-btn { display: none; }
+  </style>
+</head>
+<body>  
+  <h2 class="mainmenu">
+    <ul class="topmenus">
+      <li><a href="account.html" style="text-decoration: none;color: black;">Account</a></li>
+      <li><a href="home.html" style="text-decoration: none;color: black;">Home</a></li>
+      <li><img src="covers/Logo.png" alt="Manga House" class="logo"></li>
+      <li><a href="profile.html" style="text-decoration:none;color:black;">Profile</a></li>
+      <!-- ✅ Logout always on right -->
+      <li style="margin-left:auto;"><button onclick="logout()" class="Mainbutton">Logout</button></li>
+    </ul>
+  </h2>
+
+  <div class="central">
+    <!-- ✅ Desktop: two buttons -->
+    <div class="desktop-btns">
+      <button class="Mainbutton" onclick="showSignUp()">Sign Up</button>
+      <button class="Mainbutton" onclick="showLogin()">Login</button>
+    </div>
+
+    <!-- ✅ Mobile: one toggle button -->
+    <button class="Mainbutton mobile-btn" onclick="toggleForm()">Sign Up</button>
+
+    <!-- Sign Up form -->
+    <div class="Signup" id="sign">
+      <label>User Name</label>
+      <input type="text" id="signup-username" class="IP">
+      <label>Email Address</label>
+      <input type="text" id="signup-email" class="IP">
+      <label>Password</label>
+      <input type="password" id="signup-password" class="IP">
+      <label>Confirm Password</label>
+      <input type="password" id="signup-confirm" class="IP">
+      <button class="submit IP" onclick="signUp()">Sign Up</button>
+    </div>
+
+    <!-- Login form -->
+    <div class="Login" id="sign2">
+      <label>User Name</label>
+      <input type="text" id="login-username" class="IP">
+      <label>Password</label>
+      <input type="password" id="login-password" class="IP">
+      <button class="submit IP" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    let showingSignUp = true;
+
+    function showSignUp() {
+      document.getElementById("sign").style.display = "flex";
+      document.getElementById("sign2").style.display = "none";
+    }
+    function showLogin() {
+      document.getElementById("sign2").style.display = "flex";
+      document.getElementById("sign").style.display = "none";
+    }
+
+    function toggleForm() {
+      if (showingSignUp) {
+        showLogin();
+        document.querySelector(".mobile-btn").textContent = "Sign Up";
+        showingSignUp = false;
+      } else {
+        showSignUp();
+        document.querySelector(".mobile-btn").textContent = "Login";
+        showingSignUp = true;
+      }
+    }
+
+    function signUp() {
+      const username = document.getElementById("signup-username").value;
+      const email = document.getElementById("signup-email").value;
+      const password = document.getElementById("signup-password").value;
+      const confirm = document.getElementById("signup-confirm").value;
+
+      if (!username || !email || !password) {
+        alert("Please fill all fields");
+        return;
+      }
+      if (password !== confirm) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+      if (users[username]) {
+        alert("Username already exists");
+        return;
+      }
+      users[username] = { email, password };
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Sign up successful! You can log in now.");
+    }
+
+    function login() {
+      const username = document.getElementById("login-username").value;
+      const password = document.getElementById("login-password").value;
+
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+      if (users[username] && users[username].password === password) {
+        localStorage.setItem("currentUser", username);
+        alert("Login successful!");
+        window.location.href = "home.html";
+      } else {
+        alert("Invalid username or password");
+      }
+    }
+    function logout() {
+      localStorage.removeItem("currentUser");
+      window.location.href = "account.html";
+    }
+
+    // ✅ Default: show signup form
+    showSignUp();
+  </script>
+</body>
+</html>

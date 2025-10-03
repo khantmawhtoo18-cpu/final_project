@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        .mainmenu {
+            margin-top: 0;
+            position: sticky;
+            width: 80%;
+            height: 60px;
+            background-color: aqua;
+            border: none;
+            float: left;
+            top: 0;
+            align-items: center;
+            z-index: 2;
+            border-radius: 10px;
+        }
+        .search {
+            width: 400px;
+            height: 30px;
+            border-radius: 8px;
+            z-index: 2;
+        }
+        .topmenus {
+            list-style: none;
+            display: flex;
+            font-size: 20px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        .LI {
+            margin-left: 20px;
+        }
+        .topmenus li {
+            margin-right: 20px;
+        }
+        .logo {
+            z-index: 2;
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0;
+        }
+        .MangaSection {
+            display: flex;
+            align-items: center;
+            width: 80%;
+            margin-left: 20px;
+            color: white;
+            clear: both;
+        }
+        .sec1 {
+            color: white;
+            font-size: 40px;
+            margin: 0;
+            margin-left: 20px;
+        }
+        .btn {
+            margin-left: 50px;
+            width: 80px;
+            height: 40px;
+            font-size: 15px;
+            border-radius: 10pxs;
+        }
+        .central {
+            margin-left: 20px;
+            margin-top: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            width: 80%;
+        }
+        .title {
+            color: white;
+            margin: 20px 0 20px 30px;
+            background-color: #3a3a3a;
+            width: 200px;
+            height: 30px;
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .bookmark {
+            height: 50px;
+            width: 50px;
+            margin-left: 20px;
+            align-items: center;
+            justify-content: center;
+
+        }
+        #marked {
+            z-index: 3;
+        }
+        .cAnds {
+            width: 800px;
+            height: 400px;
+            margin-left: 30px;
+            border: solid 1px black;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 5px rgb(84, 133, 189);
+            border-radius: 4px;
+            border: none;
+            background-color: #3a3a3a;
+        }
+        .Cover {
+            position: absolute;
+            height: 400px;
+            width: 266.66px;
+            /* margin-left: 20px; */
+            float: left;
+            border-radius: 5px;
+
+        }
+        .synopsis {
+            font-size: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-left: 280px;
+            padding: 15px;
+            color: white;
+        }
+        
+        .bruno {
+             font-family: "Bruno Ace", sans-serif;
+             font-style: normal;
+        }
+        .name {
+            color: white;
+            margin: 5px;
+            z-index: 2;
+            background-color: black;
+        }
+        
+        .right-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 20%;
+            height: 100vh;
+            background-color: #2a2a2a;
+            border-left: 3px solid #00ffff;
+            border-top: 3px solid #00ffff;
+            border-bottom: 3px solid #00ffff;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1;
+        }
+        
+        .sidebar-content {
+            color: white;
+            font-family: "Bruno Ace", sans-serif;
+        }
+        
+        .sidebar {
+            font-size: 24px;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-item {
+            background-color: #3a3a3a;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            transition: background-color 0.3s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: #4a4a4a;
+            cursor: pointer;
+        }
+        .tags {
+            width: 800px;
+            height: 40px;
+            background-color: #3a3a3a;
+            display: flex;
+            border: none;
+            color: white;
+            font-size: 20px;
+            margin-left: 30px;
+            border-radius: 10px;
+            align-items: center;
+        }
+        .Tags {
+            margin-left: 20px;
+            color: rgb(11, 228, 11);
+        }
+        .Status {
+            margin-left: 200px;
+            color: rgb(11, 228, 11);
+            background-color: #710505;
+            padding: 8px;
+        }
+        .chapters {
+            margin-left: 250px;
+            overflow-y: scroll;
+            height: 200px;
+            justify-content: center;
+            align-items: center;
+            /* background-color: #3a3a3a; */
+            
+
+        }
+        .ch {
+            height: 40px;
+            width: 400px;
+            border-radius: 10px;
+            background-color: beige;
+        }
+        
+    </style>
+</head>
+<body style="background-color: black;" ></body>
+    <h2 class="mainmenu">
+        <ul class="topmenus">
+            <li class="acc LI"><a href="account.html" style="text-decoration: none;color: black;">Account</a></li>
+            <li><a href="home.html" style="text-decoration: none;color: black;">Home</a></li>
+            <li class="LI"><img src="covers/Logo.png" alt="Manga House" class="logo"></li>
+            <li><a href="profile.html" style="text-decoration:none;color:black;">Profile</a></li>
+
+        </ul>
+    </h2>
+    <div class="MangaSection">
+        <h2 class="sec1 bruno">Mangas</h2>
+        <button class="btn" onclick="onclicks()">More ▶</button>
+        <h2 class="sec1 bruno">Manhwas</h2>
+        <button class="btn" onclick="onclicks()">Manhwas ▶</button>
+    </div>
+    <div class="right-sidebar">
+        <div class="sidebar-content">
+            <h3 class="sidebar">Quick Access</h3>
+            
+            <div class="sidebar-item">
+                <h4>Popular Manga</h4>
+                <p>Check out trending titles</p>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4>Latest Updates</h4>
+                <p>New chapters available</p>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4>Recommendations</h4>
+                <p>Based on your reading history</p>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4><a href="Bookmarks.html" style="color: white;text-decoration: none;">Bookmarks</a></h4>
+                <p>Your saved favorites</p>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4>Reading History</h4>
+                <p>Continue where you left off</p>
+            </div>
+            
+            <div class="sidebar-item">
+                <h4>Settings</h4>
+                <p>Customize your experience</p>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex;align-items: center;">
+        <h2 class="title bruno">Dungeon Meshi</h2>
+        <h2><button class="bookmark" onclick="mark()" id="marked"><img src="covers/bookmark.png" height="30px" width="30px"></button></h2>
+    </div>
+
+    <h1 class="cAnds">
+        <img src="covers/01J76XYBAVFJ3WEWWF3994R74Z.jpg" alt="Dungeon Meshi" class="Cover">
+        <p class="synopsis">When young adventurer Laios and his company are attacked and soundly thrashed by a dragon deep in a dungeon, the party loses all its money and provisions...and a member! They're eager to go back and save her, but there is just one problem: If they set out with no food or coin to speak of, they're sure to starve on the way! But Laios comes up with a brilliant idea: "Let's eat the monsters!" Slimes, basilisks, and even dragons...none are safe from the appetites of these dungeon-crawling gourmands!
+        </p>
+        <p class="status bruno">Completed</p>
+    </h1>
+    <h1 class="tags">
+        <div class="Tags">Tags : </div>
+        <div class="Tags">Action</div>
+        <div class="Tags">Adventure</div>
+        <div class="Tags">Cooking</div>
+        <div class="Tags">Comedy</div>
+        <div class="divider"></div>
+        <div class="Status"> Completed </div>
+    </h1>
+
+    <div class="chapterindex">
+        <ul class="chapters">
+            <li><button class="ch">Chapter 1</button></li>
+            <li><button class="ch">Chapter 2</button></li>
+            <li><button class="ch">Chapter 3</button></li>
+            <li><button class="ch">Chapter 4</button></li>
+            <li><button class="ch">Chapter 5</button></li>
+            <li><button class="ch">Chapter 6</button></li>
+            <li><button class="ch">Chapter 7</button></li>
+            <li><button class="ch">Chapter 8</button></li>
+            <li><button class="ch">Chapter 9</button></li>
+            <li><button class="ch">Chapter 10</button></li>
+            <li><button class="ch">Chapter 11</button></li>
+            <li><button class="ch">Chapter 12</button></li>
+            <li><button class="ch">Chapter 13</button></li>
+            <li><button class="ch">Chapter 14</button></li>
+            <li><button class="ch">Chapter 15</button></li>
+            <li><button class="ch">Chapter 16</button></li>
+            <li><button class="ch">Chapter 17</button></li>
+            <li><button class="ch">Chapter 18</button></li>
+            <li><button class="ch">Chapter 19</button></li>
+            <li><button class="ch">Chapter 20</button></li>
+            <li><button class="ch">Chapter 21</button></li>
+            <li>< class="ch">Chapter 14</button></li>
+        </ul>
+    </div>
+
+    <script>
+        // document.getElementById("cllick").onclick = ""
+        function onclicks() {window.location.href = "Mangas.html"};
+        function onclicks2() {window.location.href = "Manhwas.html"};
+
+        function getBookmarks(){
+            try { var parsed = JSON.parse(localStorage.getItem('bookmarks')); }
+            catch(e){ parsed = []; }
+            return Array.isArray(parsed) ? parsed : [];
+        }
+
+        function setBookmarks(list){
+            localStorage.setItem('bookmarks', JSON.stringify(list));
+        }
+
+        function mark() {
+            var btn = document.getElementById("marked");
+            var titleEl = document.querySelector('.title');
+            var title = titleEl ? titleEl.textContent.trim() : "";
+            var list = getBookmarks();
+            var idx = list.indexOf(title);
+            if (idx === -1) {
+                list.push(title);
+                if (btn) btn.style.backgroundColor = "Green";
+            } else {
+                list.splice(idx, 1);
+                if (btn) btn.style.backgroundColor = "";
+            }
+            setBookmarks(list);
+        };
+
+        (function syncBookmarkButton(){
+            var btn = document.getElementById("marked");
+            var titleEl = document.querySelector('.title');
+            var title = titleEl ? titleEl.textContent.trim() : "";
+            var list = getBookmarks();
+            if (btn && title && list.indexOf(title) !== -1) {
+                btn.style.backgroundColor = "Green";
+            }
+        })();
+    </script>
+</body>
+</html>
